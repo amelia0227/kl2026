@@ -538,11 +538,11 @@
         </span>
       </div>
       <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px;">
-        設定好雲端同步網址並把本網頁連結傳給父母後，你每次記帳與行程更新都會自動同步；你也可以一鍵複製目前位置進度與花費摘要傳到家庭群組。
+        已預設連線你的 Firebase 資料庫；複製下方「家人即時觀看連結」傳給父母，即可同步查看你的行程進度與最新記帳花費，也可一鍵複製摘要貼到群組。
       </p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="copyStatusReport()">複製即時進度與花費摘要</button>
-        <button class="btn" onclick="openCloudModal()">設定雲端同步網址</button>
+        <button class="btn" onclick="openCloudModal()">查看／複製家人連結</button>
       </div>
     </div>
   </section>
@@ -829,18 +829,18 @@
 <div class="modal-backdrop" id="cloudModal">
   <div class="modal-box">
     <div class="card-title">
-      <span class="left">家人即時同步設定（免寫後端版）</span>
+      <span class="left">家人即時同步設定</span>
       <button class="btn btn-sm" onclick="closeCloudModal()">關閉</button>
     </div>
     <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px;">
-      貼上 <strong>Firebase Realtime Database 網址</strong>（例如 <code>https://xxx-default-rtdb.asia-southeast1.firebasedatabase.app</code>）或 <strong>Google Apps Script 網址</strong>（結尾 <code>/exec</code>）。儲存後會自動產生「家人專用同步連結」，父母點開該連結就能即時看到你的行程進度與最新記帳花費。
+      已預設你的 Firebase Realtime Database 網址。複製下方「家人即時觀看連結」傳給父母，即可同步查看你的行程進度與最新記帳花費。
     </p>
     <div class="form-group">
       <label class="field-label">雲端資料庫網址（Firebase URL 或 Apps Script /exec）</label>
       <input type="url" id="cloudUrlInput" placeholder="https://your-project-default-rtdb.firebasedatabase.app" />
     </div>
     <div class="form-group">
-      <label class="field-label">旅程同步代碼（區分不同趟次）</label>
+      <label class="field-label">旅程同步代碼</label>
       <input type="text" id="roomIdInput" value="kl2026-sutzu" />
     </div>
     <div style="display:flex;gap:8px;margin-bottom:12px;">
@@ -913,7 +913,9 @@
 </div>
 
 <script>
-const STORAGE_KEY = 'kl2026_notebook_v4';
+const STORAGE_KEY = 'kl2026_notebook_v5';
+const DEFAULT_CLOUD_URL = 'https://kl2026-bb623-default-rtdb.asia-southeast1.firebasedatabase.app';
+const DEFAULT_ROOM_ID = 'kl2026-sutzu';
 
 const DEFAULT_DAYS = [
   {
@@ -994,15 +996,15 @@ let state = {
   selectedStopId: null,
   previewMinutes: null,
   days: JSON.parse(JSON.stringify(DEFAULT_DAYS)),
-  delays: {}, // stopId -> cumulative delay minutes
+  delays: {},
   expenses: [],
   initialCash: 700,
   rate: 7.3,
   baggage: JSON.parse(JSON.stringify(DEFAULT_BAGGAGE)),
   checklist: JSON.parse(JSON.stringify(DEFAULT_CHECKLIST)),
   passes: [],
-  cloudUrl: '',
-  roomId: 'kl2026-sutzu'
+  cloudUrl: DEFAULT_CLOUD_URL,
+  roomId: DEFAULT_ROOM_ID
 };
 
 function loadState() {
@@ -1014,12 +1016,14 @@ function loadState() {
     }
   } catch (e) {}
 
-  // Check URL query params for family shared link (?cloud=...&room=...)
+  if (!state.cloudUrl) state.cloudUrl = DEFAULT_CLOUD_URL;
+  if (!state.roomId) state.roomId = DEFAULT_ROOM_ID;
+
   const params = new URLSearchParams(window.location.search);
   const qCloud = params.get('cloud');
   const qRoom = params.get('room');
   if (qCloud) {
-    state.cloudUrl = decodeURIComponent(qCloud);
+    state.cloudUrl = decodeURIComponent(qCloud).replace(/\/+$/, '');
     if (qRoom) state.roomId = decodeURIComponent(qRoom);
     saveLocalState();
   }
@@ -1042,7 +1046,6 @@ function saveLocalState() {
   } catch (e) {}
 }
 
-// ==================== TIME & SCHEDULE ENGINE ====================
 function getKlNow() {
   const now = new Date();
   const klStr = now.toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' });
@@ -1109,7 +1112,6 @@ function computeDaySchedule(dayIdx) {
   return result;
 }
 
-// ==================== PROGRESS CARD ====================
 function updateProgressCard() {
   const klNow = getKlNow();
   const yyyy = klNow.getFullYear();
@@ -1128,7 +1130,6 @@ function updateProgressCard() {
 
   card.classList.remove('urgent');
 
-  // Check before trip or after trip
   if (todayStr < '2026-12-08') {
     const first = state.days[0].stops[0];
     curEl.textContent = '出發準備中（桃園 T1）';
@@ -1185,7 +1186,6 @@ function updateProgressCard() {
   }
 }
 
-// ==================== RENDER ITINERARY & SVG MAP ====================
 function renderDayTabs() {
   const container = document.getElementById('dayTabs');
   container.innerHTML = state.days.map((d, idx) => `
@@ -1243,7 +1243,6 @@ function renderRouteSvg(sched) {
     <text x="14" y="20" font-size="11" fill="#5C6672" font-weight="600">實線：已走過路段 ｜ 虛線：尚未前往路段 ｜ 點選圓圈查看該站</text>
   `;
 
-  // Draw segments
   for (let i = 0; i < sched.length - 1; i++) {
     const a = sched[i];
     const b = sched[i + 1];
@@ -1255,7 +1254,6 @@ function renderRouteSvg(sched) {
       stroke-linecap="round" />`;
   }
 
-  // Draw stop nodes
   sched.forEach((s, idx) => {
     const isSelected = state.selectedStopId === s.id || (!state.selectedStopId && idx === currentIdx);
     const passed = idx <= currentIdx;
@@ -1270,7 +1268,6 @@ function renderRouteSvg(sched) {
     `;
   });
 
-  // Draw "Me" avatar at currentIdx
   const meStop = sched[currentIdx] || sched[0];
   if (meStop) {
     html += `
@@ -1284,7 +1281,6 @@ function renderRouteSvg(sched) {
 
   svg.innerHTML = html;
 
-  // Render mapSelectedCard
   const activeStop = sched.find(s => s.id === state.selectedStopId) || sched[currentIdx];
   const card = document.getElementById('mapSelectedCard');
   if (activeStop) {
@@ -1322,15 +1318,11 @@ function renderItinerary() {
             ${hasDelay ? `<span class="badge delay">+${s.addedMins} 分</span>` : ''}
           </div>
           <div style="display:flex;gap:4px;">
-            <button class="btn btn-sm" onclick="toggleLock('${s.id}')" title="切換固定或可調整">
-              ${s.locked ? '固定' : '可調整'}
-            </button>
+            <button class="btn btn-sm" onclick="toggleLock('${s.id}')">${s.locked ? '固定' : '可調整'}</button>
             <button class="btn btn-sm" onclick="openStopModal('${s.id}')">編輯</button>
           </div>
         </div>
-
         <div class="stop-title">${s.title}</div>
-
         <div class="stop-meta">
           <span class="badge">${s.transport}</span>
           <span class="badge">停留 ${s.stay} 分</span>
@@ -1338,11 +1330,9 @@ function renderItinerary() {
           ${s.must ? `<span class="badge must">重點行程</span>` : ''}
           <span class="badge ${s.locked ? 'locked' : ''}">${s.locked ? '已鎖定時段' : '可順延'}</span>
         </div>
-
         <div class="stop-note">${s.note}</div>
         ${s.backup ? `<div class="backup-box"><strong>雨天／人潮備案：</strong>${s.backup}</div>` : ''}
         ${s.conflictMsg ? `<div class="conflict-alert">${s.conflictMsg}</div>` : ''}
-
         <div class="delay-controls">
           ${!s.locked ? `
             <button class="btn btn-sm" onclick="addDelay('${s.id}', 15)">延誤 15 分</button>
@@ -1442,7 +1432,6 @@ function saveStopForm() {
   pushToCloud();
 }
 
-// ==================== EXPENSES & BAGGAGE ====================
 function renderExpenses() {
   document.getElementById('initialCashInput').value = state.initialCash;
   document.getElementById('rateInput').value = state.rate;
@@ -1531,8 +1520,7 @@ function deleteExpense(id) {
 function exportExpensesCsv() {
   const rows = [['日期', '分類', '項目', '幣別', '金額', '付款方式']];
   state.expenses.forEach(e => rows.push([e.date, e.category, e.title, e.currency, e.amount, e.payment]));
-  const csv = '﻿' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('
-');
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -1579,7 +1567,6 @@ function addBaggageItem() {
   renderBaggage();
 }
 
-// ==================== CHECKLIST & PASSES ====================
 function renderChecklist() {
   const doneCount = state.checklist.filter(c => c.done).length;
   document.getElementById('checkProgressBadge').textContent = `${doneCount} / ${state.checklist.length}`;
@@ -1640,7 +1627,6 @@ function removePass(id) {
   renderPasses();
 }
 
-// ==================== ZERO-BACKEND CLOUD SYNC (FIREBASE REST OR APPS SCRIPT) ====================
 function setSyncUi(status, label) {
   const dot = document.getElementById('syncDot');
   dot.className = 'sync-dot ' + status;
@@ -1649,7 +1635,7 @@ function setSyncUi(status, label) {
 
 function openCloudModal() {
   document.getElementById('cloudUrlInput').value = state.cloudUrl;
-  document.getElementById('roomIdInput').value = state.roomId || 'kl2026-sutzu';
+  document.getElementById('roomIdInput').value = state.roomId || DEFAULT_ROOM_ID;
   updateFamilyShareBox();
   document.getElementById('cloudModal').classList.add('open');
 }
@@ -1672,7 +1658,7 @@ function updateFamilyShareBox() {
 
 function saveCloudConfig() {
   state.cloudUrl = document.getElementById('cloudUrlInput').value.trim().replace(/\/+$/, '');
-  state.roomId = document.getElementById('roomIdInput').value.trim() || 'kl2026-sutzu';
+  state.roomId = document.getElementById('roomIdInput').value.trim() || DEFAULT_ROOM_ID;
   saveLocalState();
   updateFamilyShareBox();
   if (state.cloudUrl) {
@@ -1749,7 +1735,6 @@ async function syncFromCloud(manual = false) {
   }
 }
 
-// ==================== NAVIGATION & HELPERS ====================
 function switchTab(tab) {
   state.activeTab = tab;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -1770,11 +1755,7 @@ function copyStatusReport() {
   const myr = document.getElementById('sumMyr').textContent;
   const twd = document.getElementById('sumTwd').textContent;
   const cash = document.getElementById('cashRemain').textContent;
-  const msg = `【吉隆坡旅途即時報平安】
-目前預計所在：${cur}
-下一站：${next}
-累計花費：${myr}（約 ${twd}）
-現鈔錢包剩餘：${cash}`;
+  const msg = `【吉隆坡旅途即時報平安】\n目前預計所在：${cur}\n下一站：${next}\n累計花費：${myr}（約 ${twd}）\n現鈔錢包剩餘：${cash}`;
   copyText(msg);
 }
 
