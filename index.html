@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#1B4965" />
+<title>2026 吉隆坡 6 天 5 夜｜商務與獨旅行程手帳</title>
+<style>
+  :root {
+    --bg: #F7F6F2;
+    --surface: #FFFFFF;
+    --surface-2: #F0EFEA;
+    --primary: #1B4965;
+    --primary-light: #E8F0F5;
+    --accent: #C85A32;
+    --accent-light: #FBECE6;
+    --success: #2A6F4E;
+    --success-light: #E6F2EC;
+    --warn: #B86B11;
+    --warn-light: #FDF3E3;
+    --text: #1E242B;
+    --text-muted: #5C6672;
+    --border: #DCDAD3;
+    --shadow: 0 2px 8px rgba(27, 73, 101, 0.06);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 84px;
+    font-variant-numeric: tabular-nums;
+  }
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  header.topbar h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  header.topbar .sub {
+    font-size: 11px;
+    opacity: 0.85;
+  }
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .sync-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #94A3B8;
+  }
+  .sync-dot.online { background: #4ADE80; }
+  .sync-dot.syncing { background: #FBBF24; }
+  .sync-dot.error { background: #F87171; }
+
+  main.container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0 0 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-title .left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Progress Card */
+  .progress-card {
+    border-left: 4px solid var(--primary);
+    transition: all 0.2s ease;
+  }
+  .progress-card.urgent {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    border-left-width: 5px;
+  }
+  .progress-card.urgent .card-title { color: var(--accent); }
+  .progress-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .stat-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 10px;
+  }
+  .progress-card.urgent .stat-box {
+    background: #fff;
+    border-color: #E7B8A6;
+  }
+  .stat-label { font-size: 11px; color: var(--text-muted); }
+  .stat-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
+  .depart-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--primary-light);
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .progress-card.urgent .depart-bar {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* Buttons & Badges */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-sm { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+  }
+  .badge.must { background: var(--accent-light); color: var(--accent); }
+  .badge.delay { background: var(--warn-light); color: var(--warn); }
+  .badge.locked { background: var(--primary-light); color: var(--primary); }
+
+  /* Day Tabs */
+  .day-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .day-tabs::-webkit-scrollbar { display: none; }
+  .day-tab {
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    text-align: center;
+  }
+  .day-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Timeline */
+  .stop-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: var(--surface);
+    position: relative;
+  }
+  .stop-card.highlighted {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-light);
+  }
+  .stop-card.conflict {
+    border-color: var(--accent);
+    background: #FFFDFC;
+  }
+  .stop-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .stop-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .stop-time {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .stop-time.delayed { color: var(--warn); }
+  .stop-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 4px 0;
+  }
+  .stop-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0;
+  }
+  .stop-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin: 4px 0;
+  }
+  .backup-box {
+    margin-top: 6px;
+    padding: 6px 9px;
+    background: var(--surface-2);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .conflict-alert {
+    margin-top: 8px;
+    padding: 7px 10px;
+    background: var(--accent-light);
+    border: 1px solid #E7B8A6;
+    border-radius: 6px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .delay-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--border);
+  }
+
+  /* Forms & Inputs */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .form-group { margin-bottom: 8px; }
+  label.field-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  /* Ledger */
+  .ledger-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ledger-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 8px;
+  }
+  .ledger-item:last-child { border-bottom: none; }
+
+  /* Checklist */
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 13.5px;
+  }
+  .check-row:last-child { border-bottom: none; }
+  .check-row.done span { text-decoration: line-through; color: var(--text-muted); }
+  .check-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); }
+
+  /* Bottom Nav */
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
+    z-index: 40;
+  }
+  nav.bottom-nav button {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 3px 0;
+  }
+  nav.bottom-nav button.active { color: var(--primary); }
+  nav.bottom-nav svg { width: 20px; height: 20px; stroke-width: 1.9; }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 460px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 16px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <h1>2026 吉隆坡商務與獨旅行程</h1>
+    <div class="sub">12/08（二）— 12/13（日）・GMT+8 當地時間</div>
+  </div>
+  <button class="sync-pill" onclick="openCloudModal()" title="雲端同步設定">
+    <span class="sync-dot" id="syncDot"></span>
+    <span id="syncStatusText">本機模式</span>
+  </button>
+</header>
+
+<main class="container">
+
+  <!-- ==================== 1. 總覽 ==================== -->
+  <section id="page-home" class="page active">
+    <div id="progressCard" class="card progress-card">
+      <div class="card-title">
+        <span class="left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          行程即時進度（吉隆坡當地時間）
+        </span>
+        <span id="klClockText" class="badge">--:--</span>
+      </div>
+      <div class="progress-grid">
+        <div class="stat-box">
+          <div class="stat-label">目前預計所在</div>
+          <div class="stat-val" id="curStopName">載入中...</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">下一站</div>
+          <div class="stat-val" id="nextStopName">載入中...</div>
+        </div>
+      </div>
+      <div class="depart-bar" id="departBar">
+        <span id="departHint">計算最晚出發時間中...</span>
+        <a id="nextNavBtn" href="#" target="_blank" rel="noopener" class="btn btn-sm" style="background:#fff;color:var(--primary);border:none;">導航</a>
+      </div>
+    </div>
+
+    <!-- 專屬手繪吉隆坡建築天際線 SVG -->
+    <div class="card" style="padding:12px;overflow:hidden;">
+      <svg viewBox="0 0 600 165" width="100%" height="auto" role="img" aria-label="吉隆坡雙峰塔、默迪卡118與機場快線建築線稿">
+        <rect width="600" height="165" rx="8" fill="#F2F5F8"/>
+        <circle cx="515" cy="36" r="18" fill="#E3ECF2"/>
+        <!-- Merdeka 118 -->
+        <polygon points="118,132 132,32 136,14 140,32 156,132" fill="#DCE6EE" stroke="#1B4965" stroke-width="1.6"/>
+        <line x1="136" y1="6" x2="136" y2="32" stroke="#1B4965" stroke-width="1.6"/>
+        <line x1="125" y1="75" x2="147" y2="75" stroke="#1B4965" stroke-width="1.2"/>
+        <line x1="121" y1="102" x2="151" y2="102" stroke="#1B4965" stroke-width="1.2"/>
+        <!-- Petronas Twin Towers -->
+        <g stroke="#1B4965" stroke-width="1.6" fill="#FFFFFF">
+          <rect x="242" y="46" width="22" height="86"/>
+          <polygon points="242,46 253,18 264,46"/>
+          <line x1="253" y1="8" x2="253" y2="18"/>
+          <rect x="288" y="46" width="22" height="86"/>
+          <polygon points="288,46 299,18 310,46"/>
+          <line x1="299" y1="8" x2="299" y2="18"/>
+          <!-- Skybridge -->
+          <rect x="264" y="76" width="24" height="7" fill="#E8F0F5"/>
+          <line x1="264" y1="95" x2="276" y2="83"/>
+          <line x1="288" y1="95" x2="276" y2="83"/>
+        </g>
+        <!-- KL Tower -->
+        <g stroke="#1B4965" stroke-width="1.5" fill="#FFFFFF">
+          <rect x="404" y="54" width="6" height="78"/>
+          <ellipse cx="407" cy="50" rx="16" ry="7" fill="#E8F0F5"/>
+          <line x1="407" y1="22" x2="407" y2="43"/>
+        </g>
+        <!-- Viaduct & LRT -->
+        <line x1="0" y1="132" x2="600" y2="132" stroke="#1B4965" stroke-width="2"/>
+        <rect x="44" y="114" width="110" height="16" rx="5" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.6"/>
+        <rect x="54" y="118" width="18" height="7" rx="2" fill="#C85A32"/>
+        <rect x="78" y="118" width="18" height="7" rx="2" fill="#1B4965"/>
+        <rect x="102" y="118" width="18" height="7" rx="2" fill="#1B4965"/>
+        <rect x="126" y="118" width="18" height="7" rx="2" fill="#1B4965"/>
+        <text x="16" y="153" font-size="11" fill="#5C6672" font-weight="600">KUALA LUMPUR・MERDEKA 118・PETRONAS TOWERS・KLIA EKSPRES</text>
+      </svg>
+    </div>
+
+    <!-- 航班與倒數 -->
+    <div class="card">
+      <div class="card-title">
+        <span class="left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+          去回程航班資訊
+        </span>
+        <span class="badge" id="flightCountdown">計算中</span>
+      </div>
+      <div style="display:grid;gap:8px;font-size:13px;">
+        <div style="padding:8px 10px;background:var(--bg);border-radius:8px;border:1px solid var(--border);">
+          <div style="font-weight:700;color:var(--primary);">去程｜12/08（二）星宇航空 JX725</div>
+          <div style="color:var(--text-muted);font-size:12px;">10:15 桃園 T1 出發 → 15:15 抵達吉隆坡 KLIA T1</div>
+        </div>
+        <div style="padding:8px 10px;background:var(--bg);border-radius:8px;border:1px solid var(--border);">
+          <div style="font-weight:700;color:var(--accent);">回程｜12/13（日）亞洲航空 AK178</div>
+          <div style="color:var(--text-muted);font-size:12px;">23:55 吉隆坡 KLIA T2 出發 → 12/14 04:55 抵達桃園 T1（含 20kg 託運）</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 快速分享與同步狀態 -->
+    <div class="card">
+      <div class="card-title">
+        <span class="left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          家人即時報平安與花費同步
+        </span>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px;">
+        設定好雲端同步網址並把本網頁連結傳給父母後，你每次記帳與行程更新都會自動同步；你也可以一鍵複製目前位置進度與花費摘要傳到家庭群組。
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="copyStatusReport()">複製即時進度與花費摘要</button>
+        <button class="btn" onclick="openCloudModal()">設定雲端同步網址</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. 行程 ==================== -->
+  <section id="page-itinerary" class="page">
+    <div class="day-tabs" id="dayTabs"></div>
+
+    <!-- 手繪相對位置 SVG 路線圖 + 時間滑桿 -->
+    <div class="card" style="padding:12px;">
+      <div class="card-title">
+        <span class="left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          當日路線相對位置與時間預覽
+        </span>
+        <button class="btn btn-sm" onclick="resetPreviewSlider()">回到現在時間</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;">時間滑桿：</span>
+        <input type="range" id="timeSlider" min="420" max="1440" step="15" oninput="onSliderChange(this.value)" style="padding:0;" />
+        <span id="sliderTimeLabel" class="badge" style="min-width:52px;justify-content:center;">--:--</span>
+      </div>
+      <svg id="routeSvg" viewBox="0 0 560 220" width="100%" height="auto" style="background:#FAF9F5;border:1px solid var(--border);border-radius:8px;"></svg>
+      <div id="mapSelectedCard" style="margin-top:8px;padding:8px 10px;background:var(--primary-light);border-radius:8px;font-size:12.5px;"></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span style="font-size:12px;color:var(--text-muted);">點「延誤」可連鎖順延後續可調整站點；固定行程維持原時段。</span>
+      <button class="btn btn-primary btn-sm" onclick="openStopModal()">+ 新增站點</button>
+    </div>
+
+    <div id="timelineList"></div>
+  </section>
+
+  <!-- ==================== 3. 記帳 ==================== -->
+  <section id="page-expenses" class="page">
+    <div class="card">
+      <div class="card-title">
+        <span class="left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          旅途支出與馬幣現鈔錢包
+        </span>
+        <button class="btn btn-sm" onclick="syncFromCloud(true)">立即同步</button>
+      </div>
+      <div class="ledger-summary">
+        <div class="stat-box">
+          <div class="stat-label">馬幣累計支出</div>
+          <div class="stat-val" id="sumMyr" style="color:var(--primary);">RM 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">約合台幣總計</div>
+          <div class="stat-val" id="sumTwd">NT$ 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">現鈔錢包剩餘</div>
+          <div class="stat-val" id="cashRemain" style="color:var(--success);">RM 700</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--text-muted);">
+        <span>初始現鈔(RM)：</span>
+        <input type="number" id="initialCashInput" style="width:82px;padding:4px 7px;" onchange="updateBudgetSettings()" />
+        <span>匯率(1 RM = NT$)：</span>
+        <input type="number" step="0.1" id="rateInput" style="width:70px;padding:4px 7px;" onchange="updateBudgetSettings()" />
+      </div>
+    </div>
+
+    <!-- 新增一筆支出 -->
+    <div class="card">
+      <div class="card-title">
+        <span class="left">新增支出紀錄</span>
+      </div>
+      <div class="form-row">
+        <div>
+          <label class="field-label">日期</label>
+          <select id="expDate">
+            <option value="12/08">12/08（二）抵達日</option>
+            <option value="12/09">12/09（三）市區探索</option>
+            <option value="12/10">12/10（四）高峰會 D1</option>
+            <option value="12/11">12/11（五）高峰會 D2</option>
+            <option value="12/12">12/12（六）黑風洞換宿</option>
+            <option value="12/13">12/13（日）布城回程</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">分類</label>
+          <select id="expCat">
+            <option value="餐飲">餐飲美食</option>
+            <option value="交通">交通 Grab / 捷運</option>
+            <option value="購物">購物伴手禮</option>
+            <option value="住宿">住宿 / 會議</option>
+            <option value="門票">門票 / 其他</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">項目名稱</label>
+        <input type="text" id="expTitle" placeholder="例如：KLIA Ekspres 車票、叉燒飯、Grab" />
+      </div>
+      <div class="form-row">
+        <div>
+          <label class="field-label">幣別與金額</label>
+          <div style="display:flex;gap:6px;">
+            <select id="expCurr" style="width:86px;">
+              <option value="MYR">MYR</option>
+              <option value="TWD">TWD</option>
+            </select>
+            <input type="number" step="0.01" id="expAmt" placeholder="0.00" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label">付款方式</label>
+          <select id="expPay">
+            <option value="馬幣現鈔">馬幣現鈔</option>
+            <option value="Visa 0662">實體 Visa (0662)</option>
+            <option value="Apple Pay">Apple Pay</option>
+            <option value="Touch 'n Go">Touch 'n Go</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="addExpense()">儲存並同步支出</button>
+        <button class="btn" onclick="exportExpensesCsv()">匯出 CSV</button>
+      </div>
+    </div>
+
+    <!-- 明細列表 -->
+    <div class="card">
+      <div class="card-title">
+        <span class="left">支出明細</span>
+        <span class="badge" id="expCountBadge">0 筆</span>
+      </div>
+      <div id="expenseList"></div>
+    </div>
+
+    <!-- 回程託運行李重量估算器 -->
+    <div class="card">
+      <div class="card-title">
+        <span class="left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="7" width="12" height="14" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg>
+          回程 AK178 託運行李重量估算（上限 20.0 kg）
+        </span>
+        <span class="badge" id="baggageTotalBadge">0.0 / 20.0 kg</span>
+      </div>
+      <div id="baggageList"></div>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        <input type="text" id="newBagName" placeholder="新增戰利品（如：Beryl's 巧克力）" />
+        <input type="number" step="0.5" id="newBagKg" placeholder="kg" style="width:76px;" />
+        <button class="btn btn-primary btn-sm" onclick="addBaggageItem()">加入</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 憑證 ==================== -->
+  <section id="page-passes" class="page">
+    <div class="card" style="border-left:4px solid var(--accent);">
+      <div class="card-title">
+        <span class="left" style="color:var(--accent);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          緊急聯絡與關鍵通行提醒
+        </span>
+      </div>
+      <div style="display:grid;gap:8px;font-size:13px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--bg);border-radius:8px;">
+          <div>
+            <div style="font-weight:700;">駐馬來西亞台北經濟文化辦事處（24H 急難救助）</div>
+            <div style="font-size:12px;color:var(--text-muted);">+60-19-656-9912（代表處總機：+60-3-2161-4439）</div>
+          </div>
+          <a href="tel:+60196569912" class="btn btn-accent btn-sm">直撥</a>
+        </div>
+        <div style="padding:8px;background:var(--bg);border-radius:8px;font-size:12.5px;">
+          <div><strong>當地緊急報警／救護：</strong>999 或 112</div>
+          <div><strong>Grab 叫車設定：</strong>國家選馬來西亞、城市選「巴生谷（Klang Valley）」</div>
+          <div><strong>航廈提醒：</strong>去程星宇降落 KLIA T1；回程亞航於 KLIA T2 登機</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="left">馬來西亞電子入境卡（MDAC）申報摘要</span>
+        <span class="badge locked">官方免費 .gov.my</span>
+      </div>
+      <div style="font-size:13px;display:grid;gap:6px;">
+        <div><strong>旅客姓名：</strong>SU TZU TING</div>
+        <div><strong>抵達／離境：</strong>08/12/2026（AIR）— 13/12/2026</div>
+        <div><strong>申報住宿：</strong>Moxy Kuala Lumpur Chinatown（郵遞區號 50100）</div>
+        <div style="color:var(--text-muted);font-size:12px;">※ 護照號碼與確認信 PIN 碼請由隨身護照正本或離線截圖核對。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="left">離線憑證與 QR 截圖保存</span>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 8px;">可將登機證、MDAC 確認信或飯店訂房憑證圖片存入本機瀏覽器離線檢視。</p>
+      <input type="file" accept="image/*" onchange="savePassImage(event)" />
+      <div id="savedPassesGrid" style="display:grid;gap:10px;margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 住宿 ==================== -->
+  <section id="page-hotels" class="page">
+    <div class="card">
+      <div class="card-title">
+        <span class="left">第一站住宿｜12/08（二）— 12/12（六）共 4 晚</span>
+        <span class="badge">茨廠街區</span>
+      </div>
+      <h3 style="margin:0 0 6px;font-size:16px;">Moxy Kuala Lumpur Chinatown</h3>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--text-muted);">No 1 Jalan Hang Lekiu, Chinatown, 50100 Kuala Lumpur</p>
+      <div style="font-size:12.5px;margin-bottom:10px;">
+        <div>入住：12/08 15:00 後｜退房：12/12 12:00 前</div>
+        <div>鄰近車站：Pasar Seni（MRT/LRT 轉乘站）、Masjid Jamek</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="copyText('No 1 Jalan Hang Lekiu, Chinatown, 50100 Kuala Lumpur')">複製英文地址</button>
+        <a class="btn btn-primary btn-sm" href="https://www.google.com/maps/search/?api=1&query=Moxy+Kuala+Lumpur+Chinatown" target="_blank" rel="noopener">Google 地圖導航</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="left">第二站住宿｜12/12（六）— 12/13（日）共 1 晚</span>
+        <span class="badge">獨立廣場區</span>
+      </div>
+      <h3 style="margin:0 0 6px;font-size:16px;">Cosmo Hotel Kuala Lumpur</h3>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--text-muted);">13-15 Leboh Ampang, City Centre, 50100 Kuala Lumpur</p>
+      <div style="font-size:12.5px;margin-bottom:10px;">
+        <div>入住：12/12 15:00 後｜退房：12/13 12:00 前（寄放行李至 18:30）</div>
+        <div>鄰近車站：Masjid Jamek LRT 站步行約 3 分鐘</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="copyText('13-15 Leboh Ampang, City Centre, 50100 Kuala Lumpur')">複製英文地址</button>
+        <a class="btn btn-primary btn-sm" href="https://www.google.com/maps/search/?api=1&query=Cosmo+Hotel+Kuala+Lumpur" target="_blank" rel="noopener">Google 地圖導航</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. 清單 ==================== -->
+  <section id="page-checklist" class="page">
+    <div class="card">
+      <div class="card-title">
+        <span class="left">出發前與隨身行李檢查清單</span>
+        <span class="badge" id="checkProgressBadge">0 / 0</span>
+      </div>
+      <div id="checklistContainer"></div>
+      <div style="display:flex;gap:6px;margin-top:10px;">
+        <input type="text" id="newCheckText" placeholder="新增檢查項目..." />
+        <button class="btn btn-primary btn-sm" onclick="addCheckItem()">新增</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 底部純 SVG 導覽列 -->
+<nav class="bottom-nav">
+  <button class="active" data-tab="home" onclick="switchTab('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>總覽</span>
+  </button>
+  <button data-tab="itinerary" onclick="switchTab('itinerary')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>行程</span>
+  </button>
+  <button data-tab="expenses" onclick="switchTab('expenses')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    <span>記帳</span>
+  </button>
+  <button data-tab="passes" onclick="switchTab('passes')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg>
+    <span>憑證</span>
+  </button>
+  <button data-tab="hotels" onclick="switchTab('hotels')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+    <span>住宿</span>
+  </button>
+  <button data-tab="checklist" onclick="switchTab('checklist')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>清單</span>
+  </button>
+</nav>
+
+<!-- ==================== 雲端即時同步設定彈窗 ==================== -->
+<div class="modal-backdrop" id="cloudModal">
+  <div class="modal-box">
+    <div class="card-title">
+      <span class="left">家人即時同步設定（免寫後端版）</span>
+      <button class="btn btn-sm" onclick="closeCloudModal()">關閉</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 10px;">
+      貼上 <strong>Firebase Realtime Database 網址</strong>（例如 <code>https://xxx-default-rtdb.asia-southeast1.firebasedatabase.app</code>）或 <strong>Google Apps Script 網址</strong>（結尾 <code>/exec</code>）。儲存後會自動產生「家人專用同步連結」，父母點開該連結就能即時看到你的行程進度與最新記帳花費。
+    </p>
+    <div class="form-group">
+      <label class="field-label">雲端資料庫網址（Firebase URL 或 Apps Script /exec）</label>
+      <input type="url" id="cloudUrlInput" placeholder="https://your-project-default-rtdb.firebasedatabase.app" />
+    </div>
+    <div class="form-group">
+      <label class="field-label">旅程同步代碼（區分不同趟次）</label>
+      <input type="text" id="roomIdInput" value="kl2026-sutzu" />
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="saveCloudConfig()">儲存並立即同步</button>
+      <button class="btn" onclick="clearCloudConfig()">停用雲端</button>
+    </div>
+    <div id="shareFamilyBox" style="display:none;padding:10px;background:var(--primary-light);border-radius:8px;">
+      <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px;">家人即時觀看連結（已內含同步設定）</div>
+      <input type="text" id="familyShareUrl" readonly style="font-size:11.5px;margin-bottom:6px;" />
+      <button class="btn btn-primary btn-sm" onclick="copyText(document.getElementById('familyShareUrl').value)">複製傳給父母</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 新增／編輯行程站點彈窗 ==================== -->
+<div class="modal-backdrop" id="stopModal">
+  <div class="modal-box">
+    <div class="card-title">
+      <span class="left" id="stopModalTitle">編輯行程站點</span>
+      <button class="btn btn-sm" onclick="closeStopModal()">取消</button>
+    </div>
+    <input type="hidden" id="editStopId" />
+    <div class="form-row">
+      <div>
+        <label class="field-label">開始時間（HH:MM）</label>
+        <input type="time" id="editStart" />
+      </div>
+      <div>
+        <label class="field-label">停留分鐘數</label>
+        <input type="number" id="editStay" value="60" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div>
+        <label class="field-label">到下一站移動分鐘數</label>
+        <input type="number" id="editTransit" value="15" />
+      </div>
+      <div>
+        <label class="field-label">時段類型</label>
+        <select id="editLocked">
+          <option value="false">可調整（隨延誤順延）</option>
+          <option value="true">固定行程（鎖定原時段）</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="field-label">站點名稱</label>
+      <input type="text" id="editTitle" />
+    </div>
+    <div class="form-row">
+      <div>
+        <label class="field-label">交通方式</label>
+        <input type="text" id="editTransport" placeholder="步行 / LRT / Grab" />
+      </div>
+      <div>
+        <label class="field-label">地圖搜尋關鍵字</label>
+        <input type="text" id="editMapQuery" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="field-label">行程備註</label>
+      <input type="text" id="editNote" />
+    </div>
+    <div class="form-group">
+      <label class="field-label">雨天／人潮備案</label>
+      <input type="text" id="editBackup" />
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="saveStopForm()">儲存站點</button>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'kl2026_notebook_v4';
+
+const DEFAULT_DAYS = [
+  {
+    date: '2026-12-08', label: '12/08（二）', short: 'D1 抵達',
+    stops: [
+      { id: 'd1-1', start: '15:15', stay: 60, transit: 35, locked: true, must: true, title: '抵達吉隆坡 KLIA T1・入境與領行李', transport: '航班 JX725', mapQuery: 'Kuala Lumpur International Airport Terminal 1', note: '備妥護照與 MDAC 確認信走自動通關或人工櫃檯。', backup: '若通關人潮較多，先連機場免費 Wi-Fi 報平安。', x: 80, y: 175 },
+      { id: 'd1-2', start: '16:50', stay: 35, transit: 15, locked: false, must: false, title: 'KLIA Ekspres 機場快線往 KL Sentral', transport: '機場快線', mapQuery: 'KL Sentral', note: '車程約 28 分鐘直達市中心交通樞紐。', backup: '尖峰時段改搭機場快線最不受塞車影響。', x: 210, y: 140 },
+      { id: 'd1-3', start: '17:40', stay: 45, transit: 10, locked: false, must: true, title: 'Moxy Kuala Lumpur Chinatown 辦理入住', transport: 'LRT / Grab', mapQuery: 'Moxy Kuala Lumpur Chinatown', note: '入住前 4 晚基地，確認房間與休息整裝。', backup: '大廳交誼空間可先寄放或稍作休息。', x: 340, y: 110 },
+      { id: 'd1-4', start: '18:35', stay: 90, transit: 10, locked: false, must: true, title: '茨廠街與鬼仔巷晚餐探索', transport: '步行', mapQuery: 'Kwai Chai Hong Kuala Lumpur', note: '品嘗在地海南茶、炒粿條與壁畫街區夜景。', backup: '若遇午後雷雨，改往鄰近有遮蔽的茶餐室或商場用餐。', x: 470, y: 80 }
+    ]
+  },
+  {
+    date: '2026-12-09', label: '12/09（三）', short: 'D2 市區',
+    stops: [
+      { id: 'd2-1', start: '09:30', stay: 75, transit: 10, locked: false, must: true, title: '中央市場 Central Market 伴手禮巡禮', transport: '步行', mapQuery: 'Central Market Kuala Lumpur', note: '冷氣室內文創市集，適合挑選錫器、蠟染與手工紀念品。', backup: '全室內有冷氣，最適合作為雨天或避暑首選。', x: 90, y: 150 },
+      { id: 'd2-2', start: '11:00', stay: 60, transit: 15, locked: false, must: true, title: '叉燒楊家家來午餐', transport: '步行', mapQuery: 'Char Siew Yoong Kuala Lumpur', note: '招牌蜜汁叉燒與燒肉，建議避開正午排隊尖峰。', backup: '若排隊超過 30 分鐘，改至附近茨廠街老字號茶室。', x: 205, y: 120 },
+      { id: 'd2-3', start: '12:30', stay: 75, transit: 20, locked: false, must: true, title: '獨立廣場＆蘇丹阿都沙末大廈', transport: '步行', mapQuery: 'Merdeka Square Kuala Lumpur', note: '殖民時期經典建築群與 I Love KL 地標拍照。', backup: '若遇陣雨或烈日，轉往鄰近吉隆坡城市畫廊室內參觀。', x: 325, y: 85 },
+      { id: 'd2-4', start: '14:30', stay: 150, transit: 20, locked: false, must: true, title: '陽光廣場 Suria KLCC＆雙峰塔日夜景', transport: 'LRT Kelana Jaya 線', mapQuery: 'Petronas Twin Towers', note: '逛街吹冷氣、下午茶，傍晚至噴水池廣場拍雙峰塔亮燈。', backup: '商場室內動線完整，下雨可直接於連通道與美食街活動。', x: 465, y: 55 }
+    ]
+  },
+  {
+    date: '2026-12-10', label: '12/10（四）', short: 'D3 高峰會1',
+    stops: [
+      { id: 'd3-1', start: '09:30', stay: 90, transit: 25, locked: false, must: true, title: 'Scouts Association of Malaysia 童軍商店', transport: 'Grab', mapQuery: 'Persekutuan Pengakap Malaysia Kuala Lumpur', note: '採購馬來西亞童軍紀念徽章、領巾與專屬配件。', backup: '叫車設定終點至大門警衛室旁，減少步行曝曬。', x: 95, y: 155 },
+      { id: 'd3-2', start: '12:00', stay: 60, transit: 20, locked: false, must: false, title: '午餐與返回飯店換裝（Smart Casual）', transport: 'Grab', mapQuery: 'Moxy Kuala Lumpur Chinatown', note: '下午會議服裝要求 Smart Casual（避免短褲與拖鞋）。', backup: '預留 15 分鐘整理名片與會議隨身物品。', x: 235, y: 120 },
+      { id: 'd3-3', start: '13:30', stay: 30, transit: 0, locked: true, must: true, title: '抵達 Asia School of Business (ASB) 報到', transport: 'Grab', mapQuery: 'Asia School of Business Kuala Lumpur', note: '固定報到時段，領取識別證與議程手冊。', backup: '提早 15 分鐘叫車避開 Bank Negara 周邊車流。', x: 380, y: 85 },
+      { id: 'd3-4', start: '14:00', stay: 240, transit: 20, locked: true, must: true, title: '高峰會第一天議程＆交流', transport: '會場內', mapQuery: 'Asia School of Business Kuala Lumpur', note: '專題論壇與國際代表交流。', backup: '會場冷氣較強，建議隨身攜帶薄外套。', x: 485, y: 60 }
+    ]
+  },
+  {
+    date: '2026-12-11', label: '12/11（五）', short: 'D4 高峰會2',
+    stops: [
+      { id: 'd4-1', start: '09:00', stay: 300, transit: 20, locked: true, must: true, title: '高峰會第二天全日議程', transport: 'Grab', mapQuery: 'Asia School of Business Kuala Lumpur', note: '上午場次準時開始，建議 08:25 前出發。', backup: '週五中午祈禱時段周邊車流較多，優先在會場內用餐。', x: 120, y: 145 },
+      { id: 'd4-2', start: '15:00', stay: 150, transit: 25, locked: false, must: false, title: '回飯店休息與晚宴正式服裝準備', transport: 'Grab', mapQuery: 'Moxy Kuala Lumpur Chinatown', note: '換裝準備晚間 Gala Dinner 正式服裝。', backup: '確認行動電源與名片夾隨身攜帶。', x: 295, y: 110 },
+      { id: 'd4-3', start: '18:30', stay: 180, transit: 20, locked: true, must: true, title: '高峰會正式晚宴 Gala Dinner', transport: 'Grab', mapQuery: 'Merdeka 118 Kuala Lumpur', note: '固定晚宴時段，與各國與會者交流合影。', backup: '散場時提前 10 分鐘預約 Grab 避免久候。', x: 465, y: 65 }
+    ]
+  },
+  {
+    date: '2026-12-12', label: '12/12（六）', short: 'D5 黑風洞',
+    stops: [
+      { id: 'd5-1', start: '08:30', stay: 120, transit: 35, locked: false, must: true, title: '黑風洞 Batu Caves 彩虹階梯', transport: 'Grab / KTM', mapQuery: 'Batu Caves Selangor', note: '上午光線佳且較涼爽；穿著過膝長褲／長裙，留意猴群勿手持食物。', backup: '若遇大雨改至下午前往，上午先辦理換飯店與逛街。', x: 95, y: 55 },
+      { id: 'd5-2', start: '11:30', stay: 60, transit: 15, locked: true, must: true, title: 'Moxy 退房＆移動至 Cosmo Hotel 寄放行李', transport: 'Grab / 步行', mapQuery: 'Cosmo Hotel Kuala Lumpur', note: '12:00 前完成 Moxy 退房，轉往 Leboh Ampang 的 Cosmo Hotel。', backup: '若房間尚未整理好，先寄放行李於櫃檯。', x: 250, y: 115 },
+      { id: 'd5-3', start: '13:00', stay: 90, transit: 15, locked: false, must: true, title: '阿喜肉骨茶午餐＆武吉免登逛街', transport: 'MRT / 步行', mapQuery: 'Pavilion Kuala Lumpur', note: '品嘗道地瓦煲肉骨茶，午後逛 Pavilion 柏威年廣場。', backup: 'Pavilion 與 Lot 10 之間有冷氣空橋相連，雨天不淋雨。', x: 420, y: 145 }
+    ]
+  },
+  {
+    date: '2026-12-13', label: '12/13（日）', short: 'D6 回程',
+    stops: [
+      { id: 'd6-1', start: '09:30', stay: 120, transit: 35, locked: false, must: true, title: '布特拉粉紅清真寺（布城）', transport: 'Grab', mapQuery: 'Putra Mosque Putrajaya', note: '湖畔粉紅清真寺經典建築，入內需於入口免費借穿長袍。', backup: '若遇下雨，可於清真寺有頂迴廊及旁邊 Putra Square 地下商場避雨。', x: 100, y: 160 },
+      { id: 'd6-2', start: '13:00', stay: 180, transit: 20, locked: false, must: false, title: '市區最後採買與咖啡休息', transport: 'Grab / LRT', mapQuery: 'Cosmo Hotel Kuala Lumpur', note: '補齊白咖啡、肉骨茶包與伴手禮，整理戰利品。', backup: '控制託運總重於 20 公斤內。', x: 245, y: 115 },
+      { id: 'd6-3', start: '18:30', stay: 30, transit: 50, locked: true, must: true, title: 'Cosmo Hotel 取行李前往 KLIA T2', transport: 'LRT + KLIA Ekspres', mapQuery: 'Kuala Lumpur International Airport Terminal 2', note: '務必於 19:00 前出發前往第二航廈（T2）。', backup: '尖峰時段建議從 KL Sentral 搭 KLIA Ekspres 直達 T2 最準時。', x: 380, y: 95 },
+      { id: 'd6-4', start: '23:55', stay: 295, transit: 0, locked: true, must: true, title: '亞航 AK178 起飛返台（12/14 04:55 抵桃機 T1）', transport: '航班 AK178', mapQuery: 'Taiwan Taoyuan International Airport Terminal 1', note: '起飛前 2.5 小時完成託運與安檢，攜帶行動電源隨身上機。', backup: '確認登機門資訊與免稅品手提限額（7kg）。', x: 500, y: 60 }
+    ]
+  }
+];
+
+const DEFAULT_CHECKLIST = [
+  { id: 'c1', text: '護照正本（效期 6 個月以上）', done: true },
+  { id: 'c2', text: 'MDAC 電子入境卡完成申報並存好確認截圖', done: true },
+  { id: 'c3', text: '星宇 JX725 與亞航 AK178 機票憑證離線存檔', done: false },
+  { id: 'c4', text: 'Moxy 與 Cosmo Hotel 訂房確認單', done: false },
+  { id: 'c5', text: '馬幣現鈔 RM 600–800 與尾號 0662 實體 Visa 卡', done: false },
+  { id: 'c6', text: 'Grab App 登入並切換城市為「巴生谷」', done: false },
+  { id: 'c7', text: '高峰會 Smart Casual 與正式晚宴服裝', done: false },
+  { id: 'c8', text: '英規三孔轉接頭（Type G）與行動電源（隨身上機）', done: false }
+];
+
+const DEFAULT_BAGGAGE = [
+  { id: 'b1', name: '24吋空箱淨重', kg: 3.8 },
+  { id: 'b2', name: '6天衣物與晚宴正裝', kg: 5.5 },
+  { id: 'b3', name: '盥洗用品與個人藥品', kg: 1.5 },
+  { id: 'b4', name: '伴手禮預留空間', kg: 3.0 }
+];
+
+let state = {
+  activeTab: 'home',
+  selectedDayIdx: 0,
+  selectedStopId: null,
+  previewMinutes: null,
+  days: JSON.parse(JSON.stringify(DEFAULT_DAYS)),
+  delays: {}, // stopId -> cumulative delay minutes
+  expenses: [],
+  initialCash: 700,
+  rate: 7.3,
+  baggage: JSON.parse(JSON.stringify(DEFAULT_BAGGAGE)),
+  checklist: JSON.parse(JSON.stringify(DEFAULT_CHECKLIST)),
+  passes: [],
+  cloudUrl: '',
+  roomId: 'kl2026-sutzu'
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      state = { ...state, ...saved };
+    }
+  } catch (e) {}
+
+  // Check URL query params for family shared link (?cloud=...&room=...)
+  const params = new URLSearchParams(window.location.search);
+  const qCloud = params.get('cloud');
+  const qRoom = params.get('room');
+  if (qCloud) {
+    state.cloudUrl = decodeURIComponent(qCloud);
+    if (qRoom) state.roomId = decodeURIComponent(qRoom);
+    saveLocalState();
+  }
+}
+
+function saveLocalState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      days: state.days,
+      delays: state.delays,
+      expenses: state.expenses,
+      initialCash: state.initialCash,
+      rate: state.rate,
+      baggage: state.baggage,
+      checklist: state.checklist,
+      passes: state.passes,
+      cloudUrl: state.cloudUrl,
+      roomId: state.roomId
+    }));
+  } catch (e) {}
+}
+
+// ==================== TIME & SCHEDULE ENGINE ====================
+function getKlNow() {
+  const now = new Date();
+  const klStr = now.toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' });
+  return new Date(klStr);
+}
+
+function toMins(hhmm) {
+  const [h, m] = hhmm.split(':').map(Number);
+  return h * 60 + m;
+}
+
+function fromMins(total) {
+  const wrapped = ((total % 1440) + 1440) % 1440;
+  const h = String(Math.floor(wrapped / 60)).padStart(2, '0');
+  const m = String(wrapped % 60).padStart(2, '0');
+  return `${h}:${m}`;
+}
+
+function computeDaySchedule(dayIdx) {
+  const day = state.days[dayIdx];
+  const result = [];
+  let prevEnd = null;
+  let prevTransit = 0;
+
+  for (let i = 0; i < day.stops.length; i++) {
+    const s = day.stops[i];
+    const origStart = toMins(s.start);
+    const manualDelay = state.delays[s.id] || 0;
+    let effStart = origStart + manualDelay;
+    let conflictMsg = '';
+
+    if (prevEnd !== null) {
+      const earliestArrival = prevEnd + prevTransit;
+      if (s.locked) {
+        effStart = origStart;
+        if (earliestArrival > origStart) {
+          conflictMsg = `時間衝突提醒：前一站預計 ${fromMins(prevEnd)} 結束＋移動 ${prevTransit} 分（${fromMins(earliestArrival)} 抵達），已晚於此固定行程 ${s.start}。`;
+        }
+      } else {
+        if (earliestArrival > effStart) {
+          effStart = earliestArrival;
+        }
+      }
+    } else if (s.locked) {
+      effStart = origStart;
+    }
+
+    const effEnd = effStart + Number(s.stay || 60);
+    const addedMins = effStart - origStart;
+
+    result.push({
+      ...s,
+      index: i + 1,
+      origStart,
+      effStart,
+      effEnd,
+      addedMins,
+      conflictMsg
+    });
+
+    prevEnd = effEnd;
+    prevTransit = Number(s.transit || 0);
+  }
+  return result;
+}
+
+// ==================== PROGRESS CARD ====================
+function updateProgressCard() {
+  const klNow = getKlNow();
+  const yyyy = klNow.getFullYear();
+  const mm = String(klNow.getMonth() + 1).padStart(2, '0');
+  const dd = String(klNow.getDate()).padStart(2, '0');
+  const todayStr = `${yyyy}-${mm}-${dd}`;
+  const nowMins = klNow.getHours() * 60 + klNow.getMinutes();
+
+  document.getElementById('klClockText').textContent = `${mm}/${dd} ${fromMins(nowMins)}`;
+
+  const card = document.getElementById('progressCard');
+  const curEl = document.getElementById('curStopName');
+  const nextEl = document.getElementById('nextStopName');
+  const hintEl = document.getElementById('departHint');
+  const navBtn = document.getElementById('nextNavBtn');
+
+  card.classList.remove('urgent');
+
+  // Check before trip or after trip
+  if (todayStr < '2026-12-08') {
+    const first = state.days[0].stops[0];
+    curEl.textContent = '出發準備中（桃園 T1）';
+    nextEl.textContent = `${first.title}（12/08 ${first.start}）`;
+    hintEl.textContent = '首站：12/08 10:15 JX725 起飛前往吉隆坡';
+    navBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(first.mapQuery)}`;
+    return;
+  }
+
+  if (todayStr > '2026-12-13' || (todayStr === '2026-12-13' && nowMins > 23 * 60 + 55)) {
+    curEl.textContent = '旅程圓滿結束';
+    nextEl.textContent = '歡迎回家';
+    hintEl.textContent = '2026 吉隆坡 6 天 5 夜行程已全數完成';
+    navBtn.style.display = 'none';
+    return;
+  }
+
+  navBtn.style.display = 'inline-flex';
+  const dayIdx = state.days.findIndex(d => d.date === todayStr);
+  const sched = computeDaySchedule(dayIdx >= 0 ? dayIdx : 0);
+
+  let curIdx = 0;
+  for (let i = 0; i < sched.length; i++) {
+    if (nowMins >= sched[i].effStart) curIdx = i;
+  }
+  const curStop = sched[curIdx];
+  const nextStop = sched[curIdx + 1];
+
+  curEl.textContent = `${curStop.index}. ${curStop.title}`;
+
+  if (!nextStop) {
+    nextEl.textContent = '今日最後一站';
+    hintEl.textContent = `預計 ${fromMins(curStop.effEnd)} 結束本日行程`;
+    navBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(curStop.mapQuery)}`;
+    return;
+  }
+
+  nextEl.textContent = `${nextStop.index}. ${nextStop.title}（${fromMins(nextStop.effStart)}）`;
+  navBtn.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nextStop.mapQuery)}`;
+
+  const transitMins = Number(curStop.transit || 0);
+  const latestDepart = nextStop.effStart - transitMins;
+  const minsLeft = latestDepart - nowMins;
+
+  if (minsLeft < 10) {
+    card.classList.add('urgent');
+    if (minsLeft >= 0) {
+      hintEl.textContent = `最晚 ${fromMins(latestDepart)} 出發・僅剩 ${minsLeft} 分鐘`;
+    } else {
+      hintEl.textContent = `應於 ${fromMins(latestDepart)} 出發・已超過 ${Math.abs(minsLeft)} 分鐘`;
+    }
+  } else {
+    hintEl.textContent = `最晚 ${fromMins(latestDepart)} 要出發・還剩 ${minsLeft} 分鐘（車程約 ${transitMins} 分）`;
+  }
+}
+
+// ==================== RENDER ITINERARY & SVG MAP ====================
+function renderDayTabs() {
+  const container = document.getElementById('dayTabs');
+  container.innerHTML = state.days.map((d, idx) => `
+    <button class="day-tab ${idx === state.selectedDayIdx ? 'active' : ''}" onclick="selectDay(${idx})">
+      <div>${d.label}</div>
+      <div style="font-size:10.5px;opacity:0.85;">${d.short}</div>
+    </button>
+  `).join('');
+}
+
+function selectDay(idx) {
+  state.selectedDayIdx = idx;
+  state.selectedStopId = null;
+  state.previewMinutes = null;
+  renderDayTabs();
+  renderItinerary();
+}
+
+function getEffectivePreviewMinutes(sched) {
+  if (state.previewMinutes !== null) return state.previewMinutes;
+  const klNow = getKlNow();
+  const m = klNow.getHours() * 60 + klNow.getMinutes();
+  return Math.max(420, Math.min(1440, m));
+}
+
+function onSliderChange(val) {
+  state.previewMinutes = Number(val);
+  renderItinerary();
+}
+
+function resetPreviewSlider() {
+  state.previewMinutes = null;
+  renderItinerary();
+}
+
+function renderRouteSvg(sched) {
+  const svg = document.getElementById('routeSvg');
+  const previewMins = getEffectivePreviewMinutes(sched);
+  const slider = document.getElementById('timeSlider');
+  slider.value = previewMins;
+  document.getElementById('sliderTimeLabel').textContent = fromMins(previewMins);
+
+  let currentIdx = 0;
+  for (let i = 0; i < sched.length; i++) {
+    if (previewMins >= sched[i].effStart) currentIdx = i;
+  }
+
+  let html = `
+    <defs>
+      <pattern id="gridPattern" width="28" height="28" patternUnits="userSpaceOnUse">
+        <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#ECEAE2" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="560" height="220" fill="url(#gridPattern)"/>
+    <text x="14" y="20" font-size="11" fill="#5C6672" font-weight="600">實線：已走過路段 ｜ 虛線：尚未前往路段 ｜ 點選圓圈查看該站</text>
+  `;
+
+  // Draw segments
+  for (let i = 0; i < sched.length - 1; i++) {
+    const a = sched[i];
+    const b = sched[i + 1];
+    const passed = i < currentIdx;
+    html += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"
+      stroke="${passed ? '#1B4965' : '#94A3B8'}"
+      stroke-width="${passed ? '3.2' : '2.4'}"
+      ${passed ? '' : 'stroke-dasharray="6 5"'}
+      stroke-linecap="round" />`;
+  }
+
+  // Draw stop nodes
+  sched.forEach((s, idx) => {
+    const isSelected = state.selectedStopId === s.id || (!state.selectedStopId && idx === currentIdx);
+    const passed = idx <= currentIdx;
+    const shortTitle = s.title.length > 9 ? s.title.slice(0, 9) + '…' : s.title;
+    html += `
+      <g style="cursor:pointer;" onclick="selectMapStop('${s.id}')">
+        <circle cx="${s.x}" cy="${s.y}" r="${isSelected ? 16 : 13}" fill="${passed ? '#1B4965' : '#FFFFFF'}" stroke="#1B4965" stroke-width="2.2"/>
+        <text x="${s.x}" y="${s.y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${passed ? '#FFFFFF' : '#1B4965'}">${s.index}</text>
+        <rect x="${s.x - 46}" y="${s.y + 18}" width="92" height="18" rx="4" fill="rgba(255,255,255,0.92)" stroke="#DCDAD3" stroke-width="0.8"/>
+        <text x="${s.x}" y="${s.y + 30}" text-anchor="middle" font-size="10" font-weight="600" fill="#1E242B">${shortTitle}</text>
+      </g>
+    `;
+  });
+
+  // Draw "Me" avatar at currentIdx
+  const meStop = sched[currentIdx] || sched[0];
+  if (meStop) {
+    html += `
+      <g transform="translate(${meStop.x}, ${meStop.y - 26})">
+        <rect x="-15" y="-12" width="30" height="18" rx="9" fill="#C85A32" stroke="#FFFFFF" stroke-width="1.8"/>
+        <text x="0" y="1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">我</text>
+        <polygon points="-4,6 4,6 0,11" fill="#C85A32"/>
+      </g>
+    `;
+  }
+
+  svg.innerHTML = html;
+
+  // Render mapSelectedCard
+  const activeStop = sched.find(s => s.id === state.selectedStopId) || sched[currentIdx];
+  const card = document.getElementById('mapSelectedCard');
+  if (activeStop) {
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <strong>${activeStop.index}. ${activeStop.title}</strong>
+          <div style="color:var(--text-muted);font-size:11.5px;">${fromMins(activeStop.effStart)}–${fromMins(activeStop.effEnd)} ・ ${activeStop.transport} ・ 往下一站約 ${activeStop.transit} 分</div>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeStop.mapQuery)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">導航</a>
+      </div>
+    `;
+  }
+}
+
+function selectMapStop(id) {
+  state.selectedStopId = id;
+  renderItinerary();
+}
+
+function renderItinerary() {
+  const sched = computeDaySchedule(state.selectedDayIdx);
+  renderRouteSvg(sched);
+
+  const list = document.getElementById('timelineList');
+  list.innerHTML = sched.map(s => {
+    const isHighlighted = state.selectedStopId === s.id;
+    const hasDelay = s.addedMins > 0;
+    return `
+      <div class="stop-card ${isHighlighted ? 'highlighted' : ''} ${s.conflictMsg ? 'conflict' : ''}">
+        <div class="stop-header">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="stop-num">${s.index}</span>
+            <span class="stop-time ${hasDelay ? 'delayed' : ''}">${fromMins(s.effStart)} – ${fromMins(s.effEnd)}</span>
+            ${hasDelay ? `<span class="badge delay">+${s.addedMins} 分</span>` : ''}
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button class="btn btn-sm" onclick="toggleLock('${s.id}')" title="切換固定或可調整">
+              ${s.locked ? '固定' : '可調整'}
+            </button>
+            <button class="btn btn-sm" onclick="openStopModal('${s.id}')">編輯</button>
+          </div>
+        </div>
+
+        <div class="stop-title">${s.title}</div>
+
+        <div class="stop-meta">
+          <span class="badge">${s.transport}</span>
+          <span class="badge">停留 ${s.stay} 分</span>
+          ${s.transit > 0 ? `<span class="badge">往下一站 ${s.transit} 分</span>` : ''}
+          ${s.must ? `<span class="badge must">重點行程</span>` : ''}
+          <span class="badge ${s.locked ? 'locked' : ''}">${s.locked ? '已鎖定時段' : '可順延'}</span>
+        </div>
+
+        <div class="stop-note">${s.note}</div>
+        ${s.backup ? `<div class="backup-box"><strong>雨天／人潮備案：</strong>${s.backup}</div>` : ''}
+        ${s.conflictMsg ? `<div class="conflict-alert">${s.conflictMsg}</div>` : ''}
+
+        <div class="delay-controls">
+          ${!s.locked ? `
+            <button class="btn btn-sm" onclick="addDelay('${s.id}', 15)">延誤 15 分</button>
+            <button class="btn btn-sm" onclick="addDelay('${s.id}', 30)">延誤 30 分</button>
+          ` : ''}
+          ${(state.delays[s.id] || 0) > 0 ? `
+            <button class="btn btn-sm" style="color:var(--accent);" onclick="resetDelay('${s.id}')">恢復原訂</button>
+          ` : ''}
+          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapQuery)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="margin-left:auto;">Google 地圖</a>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function addDelay(stopId, mins) {
+  state.delays[stopId] = (state.delays[stopId] || 0) + mins;
+  saveLocalState();
+  renderItinerary();
+  updateProgressCard();
+  pushToCloud();
+}
+
+function resetDelay(stopId) {
+  delete state.delays[stopId];
+  saveLocalState();
+  renderItinerary();
+  updateProgressCard();
+  pushToCloud();
+}
+
+function toggleLock(stopId) {
+  const day = state.days[state.selectedDayIdx];
+  const stop = day.stops.find(s => s.id === stopId);
+  if (stop) {
+    stop.locked = !stop.locked;
+    saveLocalState();
+    renderItinerary();
+    updateProgressCard();
+    pushToCloud();
+  }
+}
+
+function openStopModal(stopId = null) {
+  const day = state.days[state.selectedDayIdx];
+  const stop = stopId ? day.stops.find(s => s.id === stopId) : null;
+  document.getElementById('stopModalTitle').textContent = stop ? '編輯行程站點' : '新增行程站點';
+  document.getElementById('editStopId').value = stop ? stop.id : '';
+  document.getElementById('editStart').value = stop ? stop.start : '15:00';
+  document.getElementById('editStay').value = stop ? stop.stay : 60;
+  document.getElementById('editTransit').value = stop ? stop.transit : 15;
+  document.getElementById('editLocked').value = stop ? String(stop.locked) : 'false';
+  document.getElementById('editTitle').value = stop ? stop.title : '';
+  document.getElementById('editTransport').value = stop ? stop.transport : 'Grab';
+  document.getElementById('editMapQuery').value = stop ? stop.mapQuery : '';
+  document.getElementById('editNote').value = stop ? stop.note : '';
+  document.getElementById('editBackup').value = stop ? (stop.backup || '') : '';
+  document.getElementById('stopModal').classList.add('open');
+}
+
+function closeStopModal() {
+  document.getElementById('stopModal').classList.remove('open');
+}
+
+function saveStopForm() {
+  const day = state.days[state.selectedDayIdx];
+  const id = document.getElementById('editStopId').value;
+  const payload = {
+    start: document.getElementById('editStart').value || '12:00',
+    stay: Number(document.getElementById('editStay').value) || 60,
+    transit: Number(document.getElementById('editTransit').value) || 0,
+    locked: document.getElementById('editLocked').value === 'true',
+    title: document.getElementById('editTitle').value.trim() || '未命名站點',
+    transport: document.getElementById('editTransport').value.trim() || '步行',
+    mapQuery: document.getElementById('editMapQuery').value.trim() || document.getElementById('editTitle').value.trim(),
+    note: document.getElementById('editNote').value.trim(),
+    backup: document.getElementById('editBackup').value.trim()
+  };
+
+  if (id) {
+    const idx = day.stops.findIndex(s => s.id === id);
+    if (idx >= 0) day.stops[idx] = { ...day.stops[idx], ...payload };
+  } else {
+    day.stops.push({
+      id: 's-' + Date.now(),
+      must: false,
+      x: 120 + (day.stops.length * 90) % 380,
+      y: 70 + (day.stops.length * 35) % 110,
+      ...payload
+    });
+  }
+
+  saveLocalState();
+  closeStopModal();
+  renderItinerary();
+  updateProgressCard();
+  pushToCloud();
+}
+
+// ==================== EXPENSES & BAGGAGE ====================
+function renderExpenses() {
+  document.getElementById('initialCashInput').value = state.initialCash;
+  document.getElementById('rateInput').value = state.rate;
+
+  let totalMyr = 0;
+  let totalTwd = 0;
+  let cashSpentMyr = 0;
+
+  state.expenses.forEach(e => {
+    const amt = Number(e.amount) || 0;
+    if (e.currency === 'MYR') {
+      totalMyr += amt;
+      totalTwd += amt * state.rate;
+      if (e.payment === '馬幣現鈔') cashSpentMyr += amt;
+    } else {
+      totalTwd += amt;
+      totalMyr += amt / state.rate;
+    }
+  });
+
+  const remain = state.initialCash - cashSpentMyr;
+  document.getElementById('sumMyr').textContent = `RM ${totalMyr.toFixed(1)}`;
+  document.getElementById('sumTwd').textContent = `NT$ ${Math.round(totalTwd).toLocaleString()}`;
+  const cashEl = document.getElementById('cashRemain');
+  cashEl.textContent = `RM ${remain.toFixed(1)}`;
+  cashEl.style.color = remain < 100 ? 'var(--accent)' : 'var(--success)';
+
+  document.getElementById('expCountBadge').textContent = `${state.expenses.length} 筆`;
+  const listEl = document.getElementById('expenseList');
+  if (!state.expenses.length) {
+    listEl.innerHTML = `<div style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:12px 0;">尚無支出紀錄，上方新增後會自動同步給家人。</div>`;
+  } else {
+    listEl.innerHTML = state.expenses.slice().reverse().map(e => `
+      <div class="ledger-item">
+        <div>
+          <div style="font-size:13.5px;font-weight:700;">${e.title}</div>
+          <div style="font-size:11.5px;color:var(--text-muted);">${e.date} ・ ${e.category} ・ ${e.payment}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <strong style="font-size:13.5px;color:var(--primary);">${e.currency === 'MYR' ? 'RM' : 'NT$'} ${Number(e.amount).toFixed(e.currency === 'MYR' ? 2 : 0)}</strong>
+          <button class="btn btn-sm" onclick="deleteExpense('${e.id}')">刪除</button>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function updateBudgetSettings() {
+  state.initialCash = Number(document.getElementById('initialCashInput').value) || 0;
+  state.rate = Number(document.getElementById('rateInput').value) || 7.3;
+  saveLocalState();
+  renderExpenses();
+  pushToCloud();
+}
+
+function addExpense() {
+  const title = document.getElementById('expTitle').value.trim();
+  const amount = parseFloat(document.getElementById('expAmt').value);
+  if (!title || isNaN(amount) || amount <= 0) {
+    alert('請輸入項目名稱與正確金額');
+    return;
+  }
+  state.expenses.push({
+    id: 'exp-' + Date.now(),
+    date: document.getElementById('expDate').value,
+    category: document.getElementById('expCat').value,
+    title,
+    currency: document.getElementById('expCurr').value,
+    amount,
+    payment: document.getElementById('expPay').value
+  });
+  document.getElementById('expTitle').value = '';
+  document.getElementById('expAmt').value = '';
+  saveLocalState();
+  renderExpenses();
+  pushToCloud();
+}
+
+function deleteExpense(id) {
+  state.expenses = state.expenses.filter(e => e.id !== id);
+  saveLocalState();
+  renderExpenses();
+  pushToCloud();
+}
+
+function exportExpensesCsv() {
+  const rows = [['日期', '分類', '項目', '幣別', '金額', '付款方式']];
+  state.expenses.forEach(e => rows.push([e.date, e.category, e.title, e.currency, e.amount, e.payment]));
+  const csv = '﻿' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('
+');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '2026_吉隆坡旅途記帳明細.csv';
+  a.click();
+}
+
+function renderBaggage() {
+  const total = state.baggage.reduce((sum, b) => sum + Number(b.kg || 0), 0);
+  const badge = document.getElementById('baggageTotalBadge');
+  badge.textContent = `${total.toFixed(1)} / 20.0 kg`;
+  badge.className = total > 20 ? 'badge must' : 'badge';
+
+  document.getElementById('baggageList').innerHTML = state.baggage.map(b => `
+    <div class="ledger-item">
+      <span style="font-size:13px;">${b.name}</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button class="btn btn-sm" onclick="adjBag('${b.id}', -0.5)">-0.5</button>
+        <strong style="font-size:12.5px;min-width:46px;text-align:center;">${Number(b.kg).toFixed(1)} kg</strong>
+        <button class="btn btn-sm" onclick="adjBag('${b.id}', 0.5)">+0.5</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function adjBag(id, delta) {
+  const item = state.baggage.find(b => b.id === id);
+  if (item) {
+    item.kg = Math.max(0, Math.round((Number(item.kg) + delta) * 10) / 10);
+    saveLocalState();
+    renderBaggage();
+  }
+}
+
+function addBaggageItem() {
+  const name = document.getElementById('newBagName').value.trim();
+  const kg = parseFloat(document.getElementById('newBagKg').value);
+  if (!name || isNaN(kg)) return;
+  state.baggage.push({ id: 'b-' + Date.now(), name, kg });
+  document.getElementById('newBagName').value = '';
+  document.getElementById('newBagKg').value = '';
+  saveLocalState();
+  renderBaggage();
+}
+
+// ==================== CHECKLIST & PASSES ====================
+function renderChecklist() {
+  const doneCount = state.checklist.filter(c => c.done).length;
+  document.getElementById('checkProgressBadge').textContent = `${doneCount} / ${state.checklist.length}`;
+  document.getElementById('checklistContainer').innerHTML = state.checklist.map(c => `
+    <label class="check-row ${c.done ? 'done' : ''}">
+      <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleCheck('${c.id}')" />
+      <span>${c.text}</span>
+    </label>
+  `).join('');
+}
+
+function toggleCheck(id) {
+  const item = state.checklist.find(c => c.id === id);
+  if (item) {
+    item.done = !item.done;
+    saveLocalState();
+    renderChecklist();
+  }
+}
+
+function addCheckItem() {
+  const text = document.getElementById('newCheckText').value.trim();
+  if (!text) return;
+  state.checklist.push({ id: 'c-' + Date.now(), text, done: false });
+  document.getElementById('newCheckText').value = '';
+  saveLocalState();
+  renderChecklist();
+}
+
+function savePassImage(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    state.passes.push({ id: 'p-' + Date.now(), name: file.name, dataUrl: reader.result });
+    saveLocalState();
+    renderPasses();
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderPasses() {
+  const grid = document.getElementById('savedPassesGrid');
+  grid.innerHTML = state.passes.map(p => `
+    <div style="border:1px solid var(--border);border-radius:8px;padding:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;">
+        <strong>${p.name}</strong>
+        <button class="btn btn-sm" onclick="removePass('${p.id}')">移除</button>
+      </div>
+      <img src="${p.dataUrl}" alt="${p.name}" style="width:100%;border-radius:6px;" />
+    </div>
+  `).join('');
+}
+
+function removePass(id) {
+  state.passes = state.passes.filter(p => p.id !== id);
+  saveLocalState();
+  renderPasses();
+}
+
+// ==================== ZERO-BACKEND CLOUD SYNC (FIREBASE REST OR APPS SCRIPT) ====================
+function setSyncUi(status, label) {
+  const dot = document.getElementById('syncDot');
+  dot.className = 'sync-dot ' + status;
+  document.getElementById('syncStatusText').textContent = label;
+}
+
+function openCloudModal() {
+  document.getElementById('cloudUrlInput').value = state.cloudUrl;
+  document.getElementById('roomIdInput').value = state.roomId || 'kl2026-sutzu';
+  updateFamilyShareBox();
+  document.getElementById('cloudModal').classList.add('open');
+}
+
+function closeCloudModal() {
+  document.getElementById('cloudModal').classList.remove('open');
+}
+
+function updateFamilyShareBox() {
+  const box = document.getElementById('shareFamilyBox');
+  if (state.cloudUrl) {
+    const base = window.location.origin + window.location.pathname;
+    const shareUrl = `${base}?cloud=${encodeURIComponent(state.cloudUrl)}&room=${encodeURIComponent(state.roomId)}`;
+    document.getElementById('familyShareUrl').value = shareUrl;
+    box.style.display = 'block';
+  } else {
+    box.style.display = 'none';
+  }
+}
+
+function saveCloudConfig() {
+  state.cloudUrl = document.getElementById('cloudUrlInput').value.trim().replace(/\/+$/, '');
+  state.roomId = document.getElementById('roomIdInput').value.trim() || 'kl2026-sutzu';
+  saveLocalState();
+  updateFamilyShareBox();
+  if (state.cloudUrl) {
+    pushToCloud();
+  } else {
+    setSyncUi('', '本機模式');
+  }
+}
+
+function clearCloudConfig() {
+  state.cloudUrl = '';
+  saveLocalState();
+  updateFamilyShareBox();
+  setSyncUi('', '本機模式');
+}
+
+function getEndpointUrl() {
+  if (!state.cloudUrl) return '';
+  if (state.cloudUrl.includes('firebaseio.com') || state.cloudUrl.includes('firebasedatabase.app')) {
+    return `${state.cloudUrl}/trips/${encodeURIComponent(state.roomId)}.json`;
+  }
+  return state.cloudUrl;
+}
+
+async function pushToCloud() {
+  const endpoint = getEndpointUrl();
+  if (!endpoint) return;
+  setSyncUi('syncing', '同步中...');
+  try {
+    const payload = {
+      updatedAt: new Date().toISOString(),
+      expenses: state.expenses,
+      initialCash: state.initialCash,
+      rate: state.rate,
+      delays: state.delays,
+      days: state.days
+    };
+    const isFirebase = endpoint.endsWith('.json');
+    await fetch(endpoint, {
+      method: isFirebase ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(isFirebase ? payload : { action: 'replaceAll', records: state.expenses })
+    });
+    setSyncUi('online', '已雲端同步');
+  } catch (e) {
+    setSyncUi('error', '同步異常');
+  }
+}
+
+async function syncFromCloud(manual = false) {
+  const endpoint = getEndpointUrl();
+  if (!endpoint) {
+    setSyncUi('', '本機模式');
+    return;
+  }
+  setSyncUi('syncing', '讀取中...');
+  try {
+    const res = await fetch(endpoint);
+    const data = await res.json();
+    if (data) {
+      if (Array.isArray(data.expenses)) state.expenses = data.expenses;
+      if (Array.isArray(data.records)) state.expenses = data.records;
+      if (typeof data.initialCash === 'number') state.initialCash = data.initialCash;
+      if (typeof data.rate === 'number') state.rate = data.rate;
+      if (data.delays) state.delays = data.delays;
+      if (Array.isArray(data.days)) state.days = data.days;
+      saveLocalState();
+      renderAll();
+    }
+    setSyncUi('online', '已雲端同步');
+    if (manual) alert('已從雲端更新最新進度與記帳明細');
+  } catch (e) {
+    setSyncUi('error', '讀取失敗');
+  }
+}
+
+// ==================== NAVIGATION & HELPERS ====================
+function switchTab(tab) {
+  state.activeTab = tab;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + tab).classList.add('active');
+  document.querySelectorAll('nav.bottom-nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  if (tab === 'itinerary') renderItinerary();
+}
+
+function copyText(txt) {
+  navigator.clipboard.writeText(txt).then(() => alert('已複製到剪貼簿'));
+}
+
+function copyStatusReport() {
+  const cur = document.getElementById('curStopName').textContent;
+  const next = document.getElementById('nextStopName').textContent;
+  const myr = document.getElementById('sumMyr').textContent;
+  const twd = document.getElementById('sumTwd').textContent;
+  const cash = document.getElementById('cashRemain').textContent;
+  const msg = `【吉隆坡旅途即時報平安】
+目前預計所在：${cur}
+下一站：${next}
+累計花費：${myr}（約 ${twd}）
+現鈔錢包剩餘：${cash}`;
+  copyText(msg);
+}
+
+function updateFlightCountdown() {
+  const now = getKlNow();
+  const dep = new Date('2026-12-08T10:15:00');
+  const diff = dep - now;
+  const el = document.getElementById('flightCountdown');
+  if (diff > 0) {
+    const hrs = Math.floor(diff / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    el.textContent = `距離起飛 ${hrs} 小時 ${mins} 分`;
+  } else {
+    el.textContent = '旅程進行中';
+  }
+}
+
+function renderAll() {
+  updateFlightCountdown();
+  updateProgressCard();
+  renderDayTabs();
+  renderItinerary();
+  renderExpenses();
+  renderBaggage();
+  renderPasses();
+  renderChecklist();
+}
+
+loadState();
+renderAll();
+if (state.cloudUrl) {
+  syncFromCloud(false);
+  setInterval(() => syncFromCloud(false), 30000);
+}
+setInterval(() => {
+  updateFlightCountdown();
+  updateProgressCard();
+}, 30000);
+</script>
+</body>
+</html>
